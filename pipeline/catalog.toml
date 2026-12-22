@@ -1,0 +1,906 @@
+# chilimigras archive — hand-curated catalog of texts to import from Perseus.
+#
+# Each [[work]] names a Perseus CTS work and the English translation to use.
+# The importer fetches the original-language edition and that translation,
+# and merges them with the catalog fields below into data/texts/<author>/<slug>.json.
+#
+# Translations were chosen for US public-domain status (first published before
+# 1931, as of 2026). `translation_year` is the first publication year of the
+# translation; the importer re-checks it against Perseus's own metadata.
+#
+# Controlled vocabularies (keep these consistent, the search filters use them):
+#   tradition: greek | roman
+#   era:       archaic-greek | classical-greek | roman-republic | augustan | roman-imperial
+#   genre:     epic | didactic-poetry | lyric-poetry | tragedy | comedy | history |
+#              dialogue | treatise | oration | handbook | biography | ethnography
+#   subjects:  literature | mythology | history | philosophy | ethics | politics |
+#              rhetoric | natural-philosophy | religion
+#   stages:    grammar | logic | rhetoric   (classical learning stages it suits)
+
+[source]
+license = "CC BY-SA 4.0"
+attribution = "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu)"
+
+[source.repos.greekLit]
+repo = "PerseusDL/canonical-greekLit"
+commit = "7d430e754771db61a4ae6dc3e79965bf937623e9"
+
+[source.repos.latinLit]
+repo = "PerseusDL/canonical-latinLit"
+commit = "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412"
+
+# ---------------------------------------------------------------- authors
+
+[authors.homer]
+name = "Homer"
+dates = "c. 8th century BC"
+[authors.hesiod]
+name = "Hesiod"
+dates = "c. 700 BC"
+[authors.aeschylus]
+name = "Aeschylus"
+dates = "c. 525–456 BC"
+[authors.sophocles]
+name = "Sophocles"
+dates = "c. 497–406 BC"
+[authors.euripides]
+name = "Euripides"
+dates = "c. 480–406 BC"
+[authors.aristophanes]
+name = "Aristophanes"
+dates = "c. 446–386 BC"
+[authors.herodotus]
+name = "Herodotus"
+dates = "c. 484–425 BC"
+[authors.thucydides]
+name = "Thucydides"
+dates = "c. 460–400 BC"
+[authors.xenophon]
+name = "Xenophon"
+dates = "c. 430–354 BC"
+[authors.plato]
+name = "Plato"
+dates = "c. 428–348 BC"
+[authors.aristotle]
+name = "Aristotle"
+dates = "384–322 BC"
+[authors.epictetus]
+name = "Epictetus"
+dates = "c. AD 50–135"
+[authors.plautus]
+name = "Plautus"
+dates = "c. 254–184 BC"
+[authors.lucretius]
+name = "Lucretius"
+dates = "c. 99–55 BC"
+[authors.catullus]
+name = "Catullus"
+dates = "c. 84–54 BC"
+[authors.caesar]
+name = "Julius Caesar"
+dates = "100–44 BC"
+[authors.cicero]
+name = "Cicero"
+dates = "106–43 BC"
+[authors.sallust]
+name = "Sallust"
+dates = "86–35 BC"
+[authors.virgil]
+name = "Virgil"
+dates = "70–19 BC"
+[authors.horace]
+name = "Horace"
+dates = "65–8 BC"
+[authors.livy]
+name = "Livy"
+dates = "c. 59 BC–AD 17"
+[authors.ovid]
+name = "Ovid"
+dates = "43 BC–AD 17"
+[authors.tacitus]
+name = "Tacitus"
+dates = "c. AD 56–120"
+
+# ---------------------------------------------------------------- Greek (31)
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0012.tlg001"
+author = "homer"
+slug = "iliad"
+title = "Iliad"
+translation = "perseus-eng3"
+translator = "A. T. Murray"
+translation_year = 1924
+tradition = "greek"
+era = "archaic-greek"
+year = -750
+composed = "c. 750 BC"
+genre = "epic"
+subjects = ["literature", "mythology"]
+stages = ["grammar", "logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0012.tlg002"
+author = "homer"
+slug = "odyssey"
+title = "Odyssey"
+translation = "perseus-eng3"
+translator = "A. T. Murray"
+translation_year = 1919
+tradition = "greek"
+era = "archaic-greek"
+year = -725
+composed = "c. 725 BC"
+genre = "epic"
+subjects = ["literature", "mythology"]
+stages = ["grammar", "logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0020.tlg001"
+author = "hesiod"
+slug = "theogony"
+title = "Theogony"
+translation = "perseus-eng2"
+translator = "Hugh G. Evelyn-White"
+translation_year = 1914
+tradition = "greek"
+era = "archaic-greek"
+year = -700
+composed = "c. 700 BC"
+genre = "didactic-poetry"
+subjects = ["literature", "mythology", "religion"]
+stages = ["grammar", "logic"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0020.tlg002"
+author = "hesiod"
+slug = "works-and-days"
+title = "Works and Days"
+translation = "perseus-eng2"
+translator = "Hugh G. Evelyn-White"
+translation_year = 1914
+tradition = "greek"
+era = "archaic-greek"
+year = -700
+composed = "c. 700 BC"
+genre = "didactic-poetry"
+subjects = ["literature", "ethics"]
+stages = ["grammar", "logic"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0085.tlg003"
+author = "aeschylus"
+slug = "prometheus-bound"
+title = "Prometheus Bound"
+translation = "perseus-eng2"
+translator = "Herbert Weir Smyth"
+translation_year = 1922
+tradition = "greek"
+era = "classical-greek"
+year = -460
+composed = "c. 460 BC (authorship disputed)"
+genre = "tragedy"
+subjects = ["literature", "mythology", "religion"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0085.tlg005"
+author = "aeschylus"
+slug = "agamemnon"
+title = "Agamemnon"
+translation = "perseus-eng3"
+translator = "Herbert Weir Smyth"
+translation_year = 1926
+tradition = "greek"
+era = "classical-greek"
+year = -458
+composed = "458 BC"
+genre = "tragedy"
+subjects = ["literature", "mythology"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0085.tlg006"
+author = "aeschylus"
+slug = "libation-bearers"
+title = "Libation Bearers"
+translation = "perseus-eng2"
+translator = "Herbert Weir Smyth"
+translation_year = 1926
+tradition = "greek"
+era = "classical-greek"
+year = -458
+composed = "458 BC"
+genre = "tragedy"
+subjects = ["literature", "mythology"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0085.tlg007"
+author = "aeschylus"
+slug = "eumenides"
+title = "Eumenides"
+translation = "perseus-eng2"
+translator = "Herbert Weir Smyth"
+translation_year = 1926
+tradition = "greek"
+era = "classical-greek"
+year = -458
+composed = "458 BC"
+genre = "tragedy"
+subjects = ["literature", "mythology", "politics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0011.tlg002"
+author = "sophocles"
+slug = "antigone"
+title = "Antigone"
+translation = "perseus-eng2"
+translator = "Richard C. Jebb"
+translation_year = 1891
+tradition = "greek"
+era = "classical-greek"
+year = -441
+composed = "c. 441 BC"
+genre = "tragedy"
+subjects = ["literature", "ethics", "politics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0011.tlg004"
+author = "sophocles"
+slug = "oedipus-tyrannus"
+title = "Oedipus Tyrannus"
+translation = "perseus-eng2"
+translator = "Richard C. Jebb"
+translation_year = 1887
+tradition = "greek"
+era = "classical-greek"
+year = -429
+composed = "c. 429 BC"
+genre = "tragedy"
+subjects = ["literature", "mythology"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0011.tlg007"
+author = "sophocles"
+slug = "oedipus-at-colonus"
+title = "Oedipus at Colonus"
+translation = "perseus-eng2"
+translator = "Richard C. Jebb"
+translation_year = 1889
+tradition = "greek"
+era = "classical-greek"
+year = -401
+composed = "401 BC (posthumous)"
+genre = "tragedy"
+subjects = ["literature", "mythology", "religion"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0006.tlg003"
+author = "euripides"
+slug = "medea"
+title = "Medea"
+translation = "perseus-eng2"
+translator = "Edward P. Coleridge"
+translation_year = 1906
+tradition = "greek"
+era = "classical-greek"
+year = -431
+composed = "431 BC"
+genre = "tragedy"
+subjects = ["literature", "mythology"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0006.tlg011"
+author = "euripides"
+slug = "trojan-women"
+title = "The Trojan Women"
+translation = "perseus-eng2"
+translator = "Edward P. Coleridge"
+translation_year = 1906
+tradition = "greek"
+era = "classical-greek"
+year = -415
+composed = "415 BC"
+genre = "tragedy"
+subjects = ["literature", "mythology"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0006.tlg017"
+author = "euripides"
+slug = "bacchae"
+title = "Bacchae"
+translation = "perseus-eng2"
+translator = "Theodore Alois Buckley"
+translation_year = 1850
+tradition = "greek"
+era = "classical-greek"
+year = -405
+composed = "405 BC (posthumous)"
+genre = "tragedy"
+subjects = ["literature", "mythology", "religion"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0019.tlg003"
+author = "aristophanes"
+slug = "clouds"
+title = "Clouds"
+translation = "perseus-eng2"
+translator = "William James Hickie"
+translation_year = 1853
+tradition = "greek"
+era = "classical-greek"
+year = -423
+composed = "423 BC"
+genre = "comedy"
+subjects = ["literature", "philosophy"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0016.tlg001"
+author = "herodotus"
+slug = "histories"
+title = "Histories"
+translation = "perseus-eng2"
+translator = "A. D. Godley"
+translation_year = 1920
+tradition = "greek"
+era = "classical-greek"
+year = -430
+composed = "c. 430 BC"
+genre = "history"
+subjects = ["history"]
+stages = ["grammar", "logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0003.tlg001"
+author = "thucydides"
+slug = "peloponnesian-war"
+title = "History of the Peloponnesian War"
+translation = "perseus-eng6"
+translator = "Richard Crawley"
+translation_year = 1874
+tradition = "greek"
+era = "classical-greek"
+year = -400
+composed = "c. 431–400 BC"
+genre = "history"
+subjects = ["history", "politics", "rhetoric"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0032.tlg006"
+author = "xenophon"
+slug = "anabasis"
+title = "Anabasis"
+translation = "perseus-eng2"
+translator = "Carleton L. Brownson"
+translation_year = 1921
+tradition = "greek"
+era = "classical-greek"
+year = -370
+composed = "c. 370 BC"
+genre = "history"
+subjects = ["history"]
+stages = ["grammar", "logic"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0032.tlg002"
+author = "xenophon"
+slug = "memorabilia"
+title = "Memorabilia"
+translation = "perseus-eng2"
+translator = "E. C. Marchant"
+translation_year = 1923
+tradition = "greek"
+era = "classical-greek"
+year = -371
+composed = "c. 371 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg001"
+author = "plato"
+slug = "euthyphro"
+title = "Euthyphro"
+translation = "perseus-eng2"
+translator = "Harold North Fowler"
+translation_year = 1914
+tradition = "greek"
+era = "classical-greek"
+year = -395
+composed = "c. 395 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics", "religion"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg002"
+author = "plato"
+slug = "apology"
+title = "Apology"
+translation = "perseus-eng2"
+translator = "Harold North Fowler"
+translation_year = 1914
+tradition = "greek"
+era = "classical-greek"
+year = -395
+composed = "c. 395 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics", "rhetoric"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg003"
+author = "plato"
+slug = "crito"
+title = "Crito"
+translation = "perseus-eng2"
+translator = "Harold North Fowler"
+translation_year = 1914
+tradition = "greek"
+era = "classical-greek"
+year = -395
+composed = "c. 395 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics", "politics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg004"
+author = "plato"
+slug = "phaedo"
+title = "Phaedo"
+translation = "perseus-eng2"
+translator = "Harold North Fowler"
+translation_year = 1914
+tradition = "greek"
+era = "classical-greek"
+year = -385
+composed = "c. 385 BC"
+genre = "dialogue"
+subjects = ["philosophy", "religion"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg011"
+author = "plato"
+slug = "symposium"
+title = "Symposium"
+translation = "perseus-eng2"
+translator = "W. R. M. Lamb"
+translation_year = 1925
+tradition = "greek"
+era = "classical-greek"
+year = -385
+composed = "c. 385 BC"
+genre = "dialogue"
+subjects = ["philosophy", "literature"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg012"
+author = "plato"
+slug = "phaedrus"
+title = "Phaedrus"
+translation = "perseus-eng2"
+translator = "Harold North Fowler"
+translation_year = 1914
+tradition = "greek"
+era = "classical-greek"
+year = -370
+composed = "c. 370 BC"
+genre = "dialogue"
+subjects = ["philosophy", "rhetoric"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg024"
+author = "plato"
+slug = "meno"
+title = "Meno"
+translation = "perseus-eng2"
+translator = "W. R. M. Lamb"
+translation_year = 1924
+tradition = "greek"
+era = "classical-greek"
+year = -385
+composed = "c. 385 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg023"
+author = "plato"
+slug = "gorgias"
+title = "Gorgias"
+translation = "perseus-eng2"
+translator = "W. R. M. Lamb"
+translation_year = 1925
+tradition = "greek"
+era = "classical-greek"
+year = -387
+composed = "c. 387 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics", "rhetoric"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0059.tlg022"
+author = "plato"
+slug = "protagoras"
+title = "Protagoras"
+translation = "perseus-eng2"
+translator = "W. R. M. Lamb"
+translation_year = 1924
+tradition = "greek"
+era = "classical-greek"
+year = -390
+composed = "c. 390 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0086.tlg010"
+author = "aristotle"
+slug = "nicomachean-ethics"
+title = "Nicomachean Ethics"
+translation = "perseus-eng2"
+translator = "H. Rackham"
+translation_year = 1926
+tradition = "greek"
+era = "classical-greek"
+year = -340
+composed = "c. 340 BC"
+genre = "treatise"
+subjects = ["philosophy", "ethics", "politics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0086.tlg038"
+author = "aristotle"
+slug = "rhetoric"
+title = "Rhetoric"
+translation = "perseus-eng2"
+translator = "John Henry Freese"
+translation_year = 1926
+tradition = "greek"
+era = "classical-greek"
+year = -335
+composed = "c. 335 BC"
+genre = "treatise"
+subjects = ["rhetoric", "philosophy"]
+stages = ["rhetoric"]
+
+[[work]]
+urn = "urn:cts:greekLit:tlg0557.tlg002"
+author = "epictetus"
+slug = "handbook"
+title = "The Handbook (Enchiridion)"
+translation = "perseus-eng3"
+translator = "George Long"
+translation_year = 1877
+tradition = "greek"
+era = "roman-imperial"
+year = 125
+composed = "c. AD 125 (compiled by Arrian)"
+genre = "handbook"
+subjects = ["philosophy", "ethics"]
+stages = ["logic", "rhetoric"]
+
+# ---------------------------------------------------------------- Latin (19)
+
+[[work]]
+urn = "urn:cts:latinLit:phi0119.phi010"
+author = "plautus"
+slug = "menaechmi"
+title = "Menaechmi"
+translation = "perseus-eng2"
+translator = "Henry Thomas Riley"
+translation_year = 1852
+tradition = "roman"
+era = "roman-republic"
+year = -200
+composed = "c. 200 BC"
+genre = "comedy"
+subjects = ["literature"]
+stages = ["grammar", "logic"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0550.phi001"
+author = "lucretius"
+slug = "de-rerum-natura"
+title = "On the Nature of Things (De Rerum Natura)"
+translation = "perseus-eng1"
+translator = "William Ellery Leonard"
+translation_year = 1916
+tradition = "roman"
+era = "roman-republic"
+year = -55
+composed = "c. 55 BC"
+genre = "didactic-poetry"
+subjects = ["philosophy", "natural-philosophy", "literature"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0472.phi001"
+author = "catullus"
+slug = "carmina"
+title = "Poems (Carmina)"
+translation = "perseus-eng4"
+translator = "Leonard C. Smithers"
+translation_year = 1894
+tradition = "roman"
+era = "roman-republic"
+year = -54
+composed = "c. 60–54 BC"
+genre = "lyric-poetry"
+subjects = ["literature"]
+stages = ["rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0448.phi001"
+author = "caesar"
+slug = "gallic-war"
+title = "The Gallic War"
+translation = "perseus-eng2"
+translator = "W. A. McDevitte and W. S. Bohn"
+translation_year = 1870
+tradition = "roman"
+era = "roman-republic"
+year = -50
+composed = "c. 58–50 BC"
+genre = "history"
+subjects = ["history"]
+stages = ["grammar", "logic"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0474.phi013"
+author = "cicero"
+slug = "against-catiline"
+title = "Against Catiline (In Catilinam)"
+translation = "perseus-eng2"
+translator = "C. D. Yonge"
+translation_year = 1856
+tradition = "roman"
+era = "roman-republic"
+year = -63
+composed = "63 BC"
+genre = "oration"
+subjects = ["rhetoric", "politics", "history"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0474.phi055"
+author = "cicero"
+slug = "de-officiis"
+title = "On Duties (De Officiis)"
+translation = "perseus-eng1"
+translator = "Walter Miller"
+translation_year = 1913
+tradition = "roman"
+era = "roman-republic"
+year = -44
+composed = "44 BC"
+genre = "treatise"
+subjects = ["philosophy", "ethics", "politics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0474.phi052"
+author = "cicero"
+slug = "de-amicitia"
+title = "On Friendship (De Amicitia)"
+translation = "perseus-eng2"
+translator = "William Armistead Falconer"
+translation_year = 1923
+tradition = "roman"
+era = "roman-republic"
+year = -44
+composed = "44 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0474.phi051"
+author = "cicero"
+slug = "de-senectute"
+title = "On Old Age (De Senectute)"
+translation = "perseus-eng2"
+translator = "William Armistead Falconer"
+translation_year = 1923
+tradition = "roman"
+era = "roman-republic"
+year = -44
+composed = "44 BC"
+genre = "dialogue"
+subjects = ["philosophy", "ethics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0631.phi001"
+author = "sallust"
+slug = "catiline"
+title = "The Conspiracy of Catiline"
+translation = "perseus-eng2"
+translator = "John Selby Watson"
+translation_year = 1899
+tradition = "roman"
+era = "roman-republic"
+year = -42
+composed = "c. 42 BC"
+genre = "history"
+subjects = ["history", "politics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0690.phi001"
+author = "virgil"
+slug = "eclogues"
+title = "Eclogues"
+translation = "perseus-eng2"
+translator = "James Rhoades"
+translation_year = 1921
+tradition = "roman"
+era = "augustan"
+year = -38
+composed = "c. 38 BC"
+genre = "lyric-poetry"
+subjects = ["literature"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0690.phi002"
+author = "virgil"
+slug = "georgics"
+title = "Georgics"
+translation = "perseus-eng2"
+translator = "James Rhoades"
+translation_year = 1921
+tradition = "roman"
+era = "augustan"
+year = -29
+composed = "c. 29 BC"
+genre = "didactic-poetry"
+subjects = ["literature", "natural-philosophy"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0690.phi003"
+author = "virgil"
+slug = "aeneid"
+title = "Aeneid"
+translation = "perseus-eng2"
+translator = "Theodore C. Williams"
+translation_year = 1910
+tradition = "roman"
+era = "augustan"
+year = -19
+composed = "29–19 BC"
+genre = "epic"
+subjects = ["literature", "mythology", "history"]
+stages = ["grammar", "logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0893.phi001"
+author = "horace"
+slug = "odes"
+title = "Odes (Carmina)"
+translation = "perseus-eng2"
+translator = "John Conington"
+translation_year = 1882
+tradition = "roman"
+era = "augustan"
+year = -23
+composed = "23–13 BC"
+genre = "lyric-poetry"
+subjects = ["literature"]
+stages = ["rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0893.phi006"
+author = "horace"
+slug = "ars-poetica"
+title = "The Art of Poetry (Ars Poetica)"
+translation = "perseus-eng2"
+translator = "Christopher Smart"
+translation_year = 1862
+tradition = "roman"
+era = "augustan"
+year = -19
+composed = "c. 19 BC"
+genre = "treatise"
+subjects = ["literature", "rhetoric"]
+stages = ["rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0914.phi001"
+author = "livy"
+slug = "history-of-rome"
+title = "History of Rome (Ab Urbe Condita)"
+translation = "perseus-eng2"
+translator = "D. Spillan, Cyrus Edmonds and W. A. McDevitte"
+translation_year = 1849
+tradition = "roman"
+era = "augustan"
+year = -27
+composed = "begun c. 27 BC"
+genre = "history"
+subjects = ["history", "politics"]
+stages = ["grammar", "logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi0959.phi006"
+author = "ovid"
+slug = "metamorphoses"
+title = "Metamorphoses"
+translation = "perseus-eng3"
+translator = "Brookes More"
+translation_year = 1922
+tradition = "roman"
+era = "augustan"
+year = 8
+composed = "c. AD 8"
+genre = "epic"
+subjects = ["literature", "mythology"]
+stages = ["grammar", "logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi1351.phi001"
+author = "tacitus"
+slug = "agricola"
+title = "Agricola"
+translation = "perseus-eng4"
+translator = "Alfred John Church and William Jackson Brodribb"
+translation_year = 1877
+tradition = "roman"
+era = "roman-imperial"
+year = 98
+composed = "AD 98"
+genre = "biography"
+subjects = ["history", "politics"]
+stages = ["logic", "rhetoric"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi1351.phi002"
+author = "tacitus"
+slug = "germania"
+title = "Germania"
+translation = "perseus-eng2"
+translator = "Alfred John Church and William Jackson Brodribb"
+translation_year = 1877
+tradition = "roman"
+era = "roman-imperial"
+year = 98
+composed = "AD 98"
+genre = "ethnography"
+subjects = ["history"]
+stages = ["logic"]
+
+[[work]]
+urn = "urn:cts:latinLit:phi1351.phi005"
+author = "tacitus"
+slug = "annals"
+title = "Annals"
+translation = "perseus-eng2"
+translator = "Alfred John Church and William Jackson Brodribb"
+translation_year = 1869
+tradition = "roman"
+era = "roman-imperial"
+year = 116
+composed = "c. AD 116"
+genre = "history"
+subjects = ["history", "politics"]
+stages = ["logic", "rhetoric"]

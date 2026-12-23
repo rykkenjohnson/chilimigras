@@ -1,0 +1,68 @@
+# Builds the site and publishes it to GitHub Pages (chilimigras.com).
+# Runs on every push to main, or by hand from the Actions tab.
+# Only main may deploy: the github-pages environment allows no other branch.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits rather than cancelling a deploy in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Perseus downloads are pinned to commits in catalog.toml, so the cache is safe to reuse
+      # until the catalog changes.
+      - uses: actions/cache@v4
+        with:
+          path: pipeline/.cache
+          key: perseus-${{ hashFiles('pipeline/catalog.toml') }}
+          restore-keys: perseus-
+
+      - name: Import texts from Perseus
+        run: python3 pipeline/import_perseus.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build site
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

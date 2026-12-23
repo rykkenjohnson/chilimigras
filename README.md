@@ -18,3 +18,12 @@ python3 -m http.server 3100 --directory web/out   # then open http://localhost:3
 ```
 
 Use `npm run dev` in `web/` for a live-reloading development server.
+
+## Publishing
+
+Every push to `main` or `dev` runs `.github/workflows/deploy.yml`, which builds both branches into one GitHub Pages site:
+
+- `main` → https://chilimigras.com/ (the live site)
+- `dev` → https://chilimigras.com/dev/ (a preview for friends, behind a simple login screen and hidden from search engines)
+
+Logins for the preview are listed, hashed, in `web/src/lib/preview.ts`. The login screen only keeps casual visitors out; anyone who reads the page source can see the text.

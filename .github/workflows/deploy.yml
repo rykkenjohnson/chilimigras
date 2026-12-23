@@ -1,11 +1,13 @@
-# Builds the site and publishes it to GitHub Pages (chilimigras.com).
-# Runs on every push to main, or by hand from the Actions tab.
-# Only main may deploy: the github-pages environment allows no other branch.
+# Publishes chilimigras.com to GitHub Pages:
+#   main -> chilimigras.com/       (the live site)
+#   dev  -> chilimigras.com/dev/   (preview for friends; hidden from search engines)
+# A push to either branch rebuilds both, since Pages publishes one site per repo.
+# Only main and dev may deploy (github-pages environment settings).
 name: Deploy site
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -22,40 +24,50 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The workflow and build script come from the branch that triggered the run.
       - uses: actions/checkout@v4
+        with:
+          path: self
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          path: dev
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # Perseus downloads are pinned to commits in catalog.toml, so the cache is safe to reuse
-      # until the catalog changes.
-      - uses: actions/cache@v4
-        with:
-          path: pipeline/.cache
-          key: perseus-${{ hashFiles('pipeline/catalog.toml') }}
-          restore-keys: perseus-
-
-      - name: Import texts from Perseus
-        run: python3 pipeline/import_perseus.py
-
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
-          cache-dependency-path: web/package-lock.json
 
-      - name: Build site
-        working-directory: web
-        run: |
-          npm ci
-          npm run build
+      # Perseus downloads are pinned to commits in catalog.toml, so the cache is safe to reuse
+      # until a catalog changes.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            main/pipeline/.cache
+            dev/pipeline/.cache
+          key: perseus-${{ hashFiles('main/pipeline/catalog.toml', 'dev/pipeline/catalog.toml') }}
+          restore-keys: perseus-
+
+      - name: Build main (live site)
+        run: self/.github/build-site.sh main "" site
+
+      - name: Build dev (preview at /dev/)
+        run: self/.github/build-site.sh dev /dev site/dev
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web/out
+          path: site
 
   deploy:
     needs: build

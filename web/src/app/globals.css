@@ -909,3 +909,63 @@ a.tag:hover {
     flex-basis: 100%;
   }
 }
+
+/* Login screen for preview builds (see components/PreviewGate.tsx). */
+.preview-gate {
+  display: none;
+}
+
+html[data-gate="locked"] body > :not(.preview-gate) {
+  display: none;
+}
+
+html[data-gate="locked"] .preview-gate {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.preview-gate form {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.preview-gate h1 {
+  margin: 0;
+  color: var(--accent);
+}
+
+.preview-gate p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.preview-gate label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.preview-gate input {
+  font: inherit;
+  font-size: 1rem;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.preview-gate .preview-gate-error {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--accent);
+}

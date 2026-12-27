@@ -88,6 +88,8 @@ PD_CUTOFF = datetime.date.today().year - 95
 
 # Elements whose content is dropped from reading text (their tail text is kept).
 SKIP = {"note", "head", "bibl", "ref", "figure", "fw"}
+# Elements whose <reg> child is a gazetteer gloss, not text (see render()).
+GLOSSED = {"name", "placeName"}
 # Milestone units worth keeping as alignment markers.
 MARK_UNITS = {"line", "section", "chapter"}
 
@@ -367,7 +369,22 @@ def render(el: ET.Element, pb: PartBuilder, top: bool = False):
         if name == "p":
             pb.write(PARA)
     pb.write(el.text)
+    # Perseus tags some place names with a gazetteer gloss, e.g.
+    # <name type="place"><reg>Bodrum [27.466,37.5] (inhabited place), …</reg>
+    # <placeName>Halicarnassus</placeName></name>. The <reg> is editorial;
+    # keep only the translator's word. (<reg> elsewhere is real text.) The
+    # indentation between those children would leave "Halicarnassus , so",
+    # so whitespace-only tails inside a glossed name are dropped too.
+    glossed = name in GLOSSED and any(local(c.tag) == "reg" for c in el)
     for child in el:
+        if glossed and local(child.tag) == "reg":
+            pb.write(child.tail)
+            continue
+        if glossed and not (child.tail or "").strip():
+            tail, child.tail = child.tail, None
+            render(child, pb)
+            child.tail = tail
+            continue
         render(child, pb)
     if not top:
         if name == "l":

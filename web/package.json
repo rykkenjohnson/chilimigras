@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p scripts && node --test scripts/.out/scripts/",
+    "sentences:report": "tsc -p scripts && node scripts/.out/scripts/sentence-report.js"
   },
   "dependencies": {
     "next": "15.5.29",
